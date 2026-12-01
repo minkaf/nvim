@@ -7,4 +7,4 @@ vim.o.shiftwidth = 4
 vim.o.winborder = "double"
 vim.o.guicursor = ""
 
-vim.o.colorcolumn = "90"
+vim.o.colorcolumn = "100"
