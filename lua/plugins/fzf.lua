@@ -37,3 +37,5 @@ end, { desc = "Colorscheme" })
 vim.keymap.set("n", "<leader>go", fzf.lsp_live_workspace_symbols, { desc = "Workspace symbols" })
 vim.keymap.set("n", "<leader>gO", fzf.lsp_document_symbols, { desc = "Document symbols" })
 vim.keymap.set("n", "<leader>fgb", fzf.git_branches, { desc = "Git branches" } )
+
+vim.keymap.set("n", "grd", fzf.lsp_definitions, { desc = "LSP Go to definitions" })
