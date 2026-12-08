@@ -7,3 +7,24 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.wo.foldmethod = "expr"
 vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
+-- Auto-install missing parsers and start treesitter on FileType
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function(args)
+		local lang = vim.treesitter.language.get_lang(args.match) or args.match
+		local ts = require("nvim-treesitter")
+
+		-- Check if nvim-treesitter supports this language and it isn't installed yet
+		local installed = vim.tbl_contains(ts.get_installed(), lang)
+		local available = vim.tbl_contains(ts.get_available(), lang)
+
+		if available and not installed then
+			ts.install(lang):await(function()
+				pcall(vim.treesitter.start, args.buf, lang)
+			end)
+		else
+			pcall(vim.treesitter.start, args.buf, lang)
+		end
+	end,
+})

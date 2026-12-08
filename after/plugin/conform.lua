@@ -4,7 +4,8 @@ require("conform").setup({
 		-- Conform will run the first available formatter
 		javascript = { "prettier" },
 		typescript = { "prettier" },
+		markdown   = { "prettier" },
 	},
 })
 
-vim.keymap.set('n', '<leader>cf', require("conform").format)
+vim.keymap.set("n", "<leader>cf", require("conform").format)

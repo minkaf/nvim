@@ -4,10 +4,34 @@
 
 vim.g.mapleader = " "
 
+vim.o.guicursor = ""
+vim.opt.wrap = false
 vim.opt.number = true
 vim.opt.relativenumber = true
+
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
+vim.opt.expandtab = true
+
+vim.opt.smartindent = true
+
+vim.o.swapfile = false
+vim.o.backup = false
+vim.o.undodir = os.getenv("HOME") .. "/.vim/undodir"
+vim.o.undofile = true
+
+vim.o.hlsearch = false
+vim.o.incsearch = true
+
+vim.o.termguicolors = true
+
+vim.o.scrolloff = 8
+vim.o.signcolumn = "yes"
+
+vim.o.updatetime = 50
+
+-- vim.o.colorcolumn = "80"
 
 vim.o.complete = ".,o"
 vim.opt.autocomplete = true
@@ -17,9 +41,14 @@ vim.o.pumheight = 7
 vim.o.winborder = "rounded"
 vim.o.pumborder = "rounded"
 
-vim.opt.foldlevel = 99      -- Keep folds open by default when opening a file
+vim.opt.foldlevel = 99 -- Keep folds open by default when opening a file
 vim.opt.foldlevelstart = 99 -- Ensure new buffers start with all folds open
-vim.opt.foldenable = true   -- Enable folding globally
+vim.opt.foldenable = true -- Enable folding globally
+
+-- Turn inline virtual text diagnostics back ON
+vim.diagnostic.config({
+	virtual_text = true,
+})
 
 local function gh(repo)
 	return "https://github.com/" .. repo
@@ -43,18 +72,46 @@ map("v", "K", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 map("n", "<M-j>", vim.cmd.cnext)
 map("n", "<M-k>", vim.cmd.cprev)
 
+map("i", "<C-c>", "<Esc>")
+map("n", "<C-c>", vim.cmd.nohl)
+
+map("n", "<C-d>", "<C-d>zz")
+map("n", "<C-u>", "<C-u>zz")
+map("n", "J", "mzJ`z")
+map("n", "n", "nzzzv")
+map("n", "N", "Nzzzv")
+map("n", "<C-o>", "<C-o>zzzv")
+
+map("x", "<leader>p", '"_dP')
+map("n", "<leader>Y", [["+Y]])
+
+map({ "n", "v" }, "<leader>y", [["+y]])
+map("n", "<leader>Y", [["+Y]])
+
+map("n", "<M-n>", vim.cmd.tabnew)
+map("n", "<C-n>", vim.cmd.tabnext)
+map("n", "<C-p>", vim.cmd.tabprevious)
+
+map("n", "<leader>rs", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+map("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
+
+-- Copy relative file path (e.g., lua/plugins/init.lua)
+vim.keymap.set("n", "<leader>cp", function()
+	local path = vim.fn.expand("%")
+	vim.fn.setreg("+", path)
+	vim.notify("Copied relative path: " .. path)
+end, { desc = "Copy relative file path" })
+
+-- Copy full/absolute file path (e.g., /Users/name/project/lua/plugins/init.lua)
+vim.keymap.set("n", "<leader>cP", function()
+	local path = vim.fn.expand("%:p")
+	vim.fn.setreg("+", path)
+	vim.notify("Copied full path: " .. path)
+end, { desc = "Copy absolute file path" })
+
 ----------------------
 --- AUTOCMD
 ----------------------
-
--- Sync clipboard between OS and Neovim. Schedule the setting after `UIEnter` because it can
--- increase startup-time. Remove this option if you want your OS clipboard to remain independent.
--- See `:h 'clipboard'`
-vim.api.nvim_create_autocmd("UIEnter", {
-	callback = function()
-		vim.o.clipboard = "unnamedplus"
-	end,
-})
 
 -- Highlight when yanking (copying) text.
 -- Try it with `yap` in normal mode. See `:h vim.hl.on_yank()`
@@ -95,7 +152,7 @@ vim.pack.add({
 	gh("nvim-telescope/telescope-fzf-native.nvim"),
 	gh("nvim-telescope/telescope.nvim"),
 
-	-- Colorscheme
+	-- Colorscheme & Appearance
 	gh("edeneast/nightfox.nvim"),
 
 	-- Formatting
@@ -106,8 +163,19 @@ vim.pack.add({
 
 	-- Treesitter
 	gh("nvim-treesitter/nvim-treesitter"),
+
+	-- Harpoon
+	gh("nvim-lua/plenary.nvim"),
+	{
+		src = gh("ThePrimeagen/harpoon"),
+		version = "harpoon2",
+	},
+
+	-- Oil
+	gh("stevearc/oil.nvim"),
 })
 
-vim.cmd.colorscheme("nordfox")
-
 vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
+
+vim.cmd("packadd nvim.undotree")
+vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Toggle Undotree" })
