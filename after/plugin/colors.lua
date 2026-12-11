@@ -1,12 +1,12 @@
-function ColorMyPencils(color, t)
-	t = t and true
-	color = color or "nordfox"
+function ColorMyPencils(opts)
+    local t = opts.t
+	local color = opts.color or "rose-pine"
 	vim.cmd.colorscheme(color)
 
-	if t then
+    if t then
 		vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 		vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 	end
 end
 
-ColorMyPencils("nordfox", false)
+ColorMyPencils({ t = true })

@@ -13,3 +13,35 @@ vim.api.nvim_create_autocmd("FileType", {
 		})
 	end,
 })
+
+-- basedpyright defaults to "recommended" mode, which is very strict.
+-- Tone it down to something closer to plain pyright "basic".
+vim.lsp.config("basedpyright", {
+	settings = {
+		basedpyright = {
+			analysis = {
+				typeCheckingMode = "basic", -- "off" | "basic" | "standard" | "strict" | "recommended" | "all"
+				diagnosticMode = "openFilesOnly",
+				inlayHints = {
+					variableTypes = false,
+					callArgumentNames = false,
+					functionReturnTypes = false,
+				},
+				diagnosticSeverityOverrides = {
+					reportAny = false,
+					reportExplicitAny = false,
+					reportUnknownMemberType = false,
+					reportUnknownVariableType = false,
+					reportUnknownArgumentType = false,
+					reportUnknownParameterType = false,
+					reportMissingTypeStubs = false,
+					reportMissingParameterType = false,
+					reportUnusedCallResult = false,
+					reportImplicitOverride = false,
+					reportOptionalMemberAccess = "warning",
+					reportAttributeAccessIssue = "warning",
+				},
+			},
+		},
+	},
+})

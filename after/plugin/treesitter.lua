@@ -28,3 +28,33 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+require("treesitter-context").setup({
+	-- How many lines the window should span. Values <= 0 mean no limit.
+	-- Can be '<int>%' like '30%' - to specify percentage of win.height
+	max_lines = 5,
+	trim_scope = "outer",
+})
+
+-- Toggle treesitter-context with <leader>uc
+vim.keymap.set("n", "<leader>uc", function()
+	require("treesitter-context").toggle()
+end, { desc = "Toggle Treesitter Context" })
+
+-- local highlight = {
+--     "White",
+-- }
+--
+-- local hooks = require("ibl.hooks")
+--
+-- -- create the highlight groups in the highlight setup hook, so they are reset
+-- -- every time the colorscheme changes
+-- hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
+--     vim.api.nvim_set_hl(0, "White", { fg = "#61AFEF" })
+-- end)
+--
+require("ibl").setup({
+	scope = {
+		enabled = false,
+	},
+})

@@ -31,7 +31,7 @@ vim.o.signcolumn = "yes"
 
 vim.o.updatetime = 50
 
--- vim.o.colorcolumn = "80"
+vim.o.colorcolumn = "100"
 
 vim.o.complete = ".,o"
 vim.opt.autocomplete = true
@@ -45,10 +45,10 @@ vim.opt.foldlevel = 99 -- Keep folds open by default when opening a file
 vim.opt.foldlevelstart = 99 -- Ensure new buffers start with all folds open
 vim.opt.foldenable = true -- Enable folding globally
 
--- Turn inline virtual text diagnostics back ON
-vim.diagnostic.config({
-	virtual_text = true,
-})
+-- -- Turn inline virtual text diagnostics back ON
+-- vim.diagnostic.config({
+-- 	virtual_text = true,
+-- })
 
 local function gh(repo)
 	return "https://github.com/" .. repo
@@ -154,6 +154,7 @@ vim.pack.add({
 
 	-- Colorscheme & Appearance
 	gh("edeneast/nightfox.nvim"),
+    gh("rose-pine/neovim"),
 
 	-- Formatting
 	gh("stevearc/conform.nvim"),
@@ -163,6 +164,9 @@ vim.pack.add({
 
 	-- Treesitter
 	gh("nvim-treesitter/nvim-treesitter"),
+    gh("nvim-treesitter/nvim-treesitter-context"),
+
+    gh("lukas-reineke/indent-blankline.nvim"),
 
 	-- Harpoon
 	gh("nvim-lua/plenary.nvim"),
@@ -177,5 +181,8 @@ vim.pack.add({
 
 vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
 
+-- PACKADD
 vim.cmd("packadd nvim.undotree")
+vim.cmd('packadd cfilter')
+
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Toggle Undotree" })
