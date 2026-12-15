@@ -19,6 +19,6 @@ vim.keymap.set("n", "<leader>fn", function()
 end)
 
 vim.keymap.set("n", "<leader>fb", builtin.git_branches, { desc = "Telescope git branches" })
-vim.keymap.set("n", "<leader>fss", builtin.lsp_workspace_symbols, { desc = "Workspace symbols" })
+vim.keymap.set("n", "<leader>fss", builtin.lsp_dynamic_workspace_symbols, { desc = "Workspace symbols" })
 vim.keymap.set("n", "<leader>fsd", builtin.lsp_document_symbols, { desc = "Workspace symbols" })
 vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostic" })

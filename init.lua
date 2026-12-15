@@ -23,13 +23,15 @@ vim.o.undofile = true
 
 vim.o.hlsearch = false
 vim.o.incsearch = true
+vim.o.smartcase = true
+vim.o.ignorecase = true
 
 vim.o.termguicolors = true
 
 vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 
-vim.o.updatetime = 50
+vim.o.updatetime = 80
 
 vim.o.colorcolumn = "100"
 
@@ -118,7 +120,7 @@ end, { desc = "Copy absolute file path" })
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	callback = function()
-		vim.hl.on_yank()
+        vim.hl.hl_op()
 	end,
 })
 
@@ -155,6 +157,8 @@ vim.pack.add({
 	-- Colorscheme & Appearance
 	gh("edeneast/nightfox.nvim"),
     gh("rose-pine/neovim"),
+    gh("vague-theme/vague.nvim"),
+    gh("folke/tokyonight.nvim"),
 
 	-- Formatting
 	gh("stevearc/conform.nvim"),

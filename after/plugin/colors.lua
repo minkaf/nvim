@@ -9,4 +9,4 @@ function ColorMyPencils(opts)
 	end
 end
 
-ColorMyPencils({ color = "nightfox", t = true })
+ColorMyPencils({ color = "terafox", t = true })
