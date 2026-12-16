@@ -17,7 +17,7 @@ local opts = {
 
 ColorMyPencils(opts)
 
-vim.keymap.set("n", "<leader>t", function()
+vim.keymap.set("n", "<leader>tp", function()
     opts.t = !opts.t
     ColorMyPencils(opts)
 end, { desc = "Toggle transparent" })
