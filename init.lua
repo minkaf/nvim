@@ -4,6 +4,7 @@
 
 vim.g.mapleader = " "
 
+vim.o.background = "dark"
 vim.o.guicursor = ""
 vim.opt.wrap = false
 vim.opt.number = true
@@ -160,8 +161,6 @@ vim.pack.add({
 	-- Treesitter
 	gh("nvim-treesitter/nvim-treesitter"),
 	gh("nvim-treesitter/nvim-treesitter-context"),
-
-	gh("lukas-reineke/indent-blankline.nvim"),
 
 	-- Harpoon
 	gh("nvim-lua/plenary.nvim"),

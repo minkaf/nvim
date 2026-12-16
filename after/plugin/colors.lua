@@ -1,23 +1,23 @@
+require("rose-pine").setup({
+	styles = { italic = false },
+})
+
 function ColorMyPencils(opts)
 	local t = opts.t
 	local color = opts.color or "rose-pine"
 	vim.cmd.colorscheme(color)
 
 	if t then
-		vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-		vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-        vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
+		-- update = true keeps the theme's foreground; without it the whole group is replaced
+		for _, group in ipairs({ "Normal", "NormalFloat", "SignColumn" }) do
+			vim.api.nvim_set_hl(0, group, { bg = "none", update = true })
+		end
 	end
 end
 
 local opts = {
-    color = "tokyonight",
+    color = "vim",
     t = true
 }
 
 ColorMyPencils(opts)
-
-vim.keymap.set("n", "<leader>tp", function()
-    opts.t = !opts.t
-    ColorMyPencils(opts)
-end, { desc = "Toggle transparent" })

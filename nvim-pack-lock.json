@@ -17,10 +17,6 @@
       "src": "https://github.com/ThePrimeagen/harpoon",
       "version": "'harpoon2'"
     },
-    "indent-blankline.nvim": {
-      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
-      "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
-    },
     "lazydev.nvim": {
       "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
       "src": "https://github.com/folke/lazydev.nvim"
