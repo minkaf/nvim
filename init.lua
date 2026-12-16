@@ -77,13 +77,6 @@ map("n", "<M-k>", vim.cmd.cprev)
 map("i", "<C-c>", "<Esc>")
 map("n", "<C-c>", vim.cmd.nohl)
 
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
-map("n", "J", "mzJ`z")
-map("n", "n", "nzzzv")
-map("n", "N", "Nzzzv")
-map("n", "<C-o>", "<C-o>zzzv")
-
 map("x", "<leader>p", '"_dP')
 map("n", "<leader>Y", [["+Y]])
 
@@ -120,7 +113,7 @@ end, { desc = "Copy absolute file path" })
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	callback = function()
-        vim.hl.hl_op()
+		vim.hl.hl_op()
 	end,
 })
 
@@ -149,16 +142,14 @@ vim.pack.add({
 	gh("folke/lazydev.nvim"),
 	gh("j-hui/fidget.nvim"),
 
-	-- Telescope
-	gh("nvim-lua/plenary.nvim"),
-	gh("nvim-telescope/telescope-fzf-native.nvim"),
-	gh("nvim-telescope/telescope.nvim"),
+	-- Fuzzy finder (needs the fzf binary)
+	gh("ibhagwan/fzf-lua"),
 
 	-- Colorscheme & Appearance
 	gh("edeneast/nightfox.nvim"),
-    gh("rose-pine/neovim"),
-    gh("vague-theme/vague.nvim"),
-    gh("folke/tokyonight.nvim"),
+	gh("rose-pine/neovim"),
+	gh("vague-theme/vague.nvim"),
+	gh("folke/tokyonight.nvim"),
 
 	-- Formatting
 	gh("stevearc/conform.nvim"),
@@ -168,9 +159,9 @@ vim.pack.add({
 
 	-- Treesitter
 	gh("nvim-treesitter/nvim-treesitter"),
-    gh("nvim-treesitter/nvim-treesitter-context"),
+	gh("nvim-treesitter/nvim-treesitter-context"),
 
-    gh("lukas-reineke/indent-blankline.nvim"),
+	gh("lukas-reineke/indent-blankline.nvim"),
 
 	-- Harpoon
 	gh("nvim-lua/plenary.nvim"),
@@ -187,6 +178,6 @@ vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
 
 -- PACKADD
 vim.cmd("packadd nvim.undotree")
-vim.cmd('packadd cfilter')
+vim.cmd("packadd cfilter")
 
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Toggle Undotree" })
