@@ -35,8 +35,3 @@ require("treesitter-context").setup({
 	max_lines = 3,
 	trim_scope = "outer",
 })
-
--- Toggle treesitter-context with <leader>uc
-vim.keymap.set("n", "<leader>uc", function()
-	require("treesitter-context").toggle()
-end, { desc = "Toggle Treesitter Context" })

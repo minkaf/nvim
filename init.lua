@@ -4,7 +4,6 @@
 
 vim.g.mapleader = " "
 
-vim.o.background = "dark"
 vim.o.guicursor = ""
 vim.opt.wrap = false
 vim.opt.number = true

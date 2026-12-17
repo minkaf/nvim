@@ -16,7 +16,7 @@ function ColorMyPencils(opts)
 end
 
 local opts = {
-    color = "vim",
+    color = "rose-pine-moon",
     t = true
 }
 
