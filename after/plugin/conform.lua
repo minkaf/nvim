@@ -2,6 +2,7 @@ require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
         python = { "black" },
+        nix = { "nixpkgs_fmt" },
 		-- Conform will run the first available formatter
 		javascript = { "prettier" },
 		typescript = { "prettier" },
